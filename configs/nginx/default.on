@@ -1,0 +1,13 @@
+server {
+    listen 80 default_server;
+    server_name _;
+
+    location / {
+        limit_req zone=http_flood burst=10 nodelay;
+        limit_conn conn_limit 10;
+        limit_req_status 503;
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
